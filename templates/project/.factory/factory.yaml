@@ -1,0 +1,18 @@
+# Factory settings for this project. Every bot reads this file first.
+
+project: <repo-name>              # the repo and folder name, e.g. benteng
+group: <Group Name>               # exact Grok group chat name; must match manager/projects.yaml
+roles_version: v0.1.0             # factory-roles tag this project follows; bump it on purpose
+roles: [pm, tech-lead, dev, qa]   # roles that work on this project
+
+# Project-specific additions per role. They win over the shared role when they conflict.
+# Delete what you don't need.
+overrides:
+  qa:
+    extra_checklist: []           # checks QA runs on top of roles/qa/checklist.md
+  dev:
+    tools_deny: []                # actions Dev must never take here, e.g. [deploy]
+  tech-lead:
+    notes: []                     # standing guidance for design and review
+  pm:
+    notes: []                     # standing guidance for tasks and the PRD
