@@ -15,7 +15,7 @@ The shared rules for Didit's software factory. Six bots work from this repo:
 
 1. **This repo holds the rules.** Each project repo holds its own state in a `.factory/` folder.
 2. **Projects pin a version.** A project's `.factory/factory.yaml` names a tag of this repo (`roles_version`). A rule change only reaches a project when you bump that pin.
-3. **Bot profiles are loaders.** `profiles/` holds the text you paste into each bot once. It tells the bot to read its real rules from this repo at the start of every task.
+3. **Bot profiles are loaders.** `profiles/` holds one file per bot. Each bot is told once to remember where its file lives, and it re-reads that file at the start of every task, so editing the file updates the bot. Nothing is pasted.
 4. **Lessons flow back by pull request.** Bots log lessons in their project. Boss collects the candidates weekly and opens a pull request here. You review, merge and tag.
 
 ## Layout
@@ -54,9 +54,19 @@ factory-roles/
 1. Create a GitHub repo called `factory-roles` and push this folder to it.
 2. Tag the first release: `git tag v0.1.0 && git push --tags`.
 3. On the Grok cloud computer, clone it to `~/work/factory-roles`.
-4. Create the six bots in Grok. Paste each `profiles/<bot>.md` into that bot's profile (Bot actions -> Edit Profile).
-5. Give the bots GitHub access with a fine-grained token limited to the factory repos.
-6. Create an HQ chat with Boss for questions across projects.
+4. Give the cloud computer GitHub access with a fine-grained token limited to the factory repos. Enter it through Grok's secure secret card, never in chat. All bots share the computer, so one token serves them all.
+5. Create the six bots in Grok (+ New Bot). Personal bots have no instructions field, so send each one this first message, with its own name and file:
+
+   ```text
+   You are <Bot> in my software factory. Remember this permanently:
+   1. Your full instructions are in ~/work/factory-roles/profiles/<file>.md.
+   2. At the start of every task, run: git -C ~/work/factory-roles pull
+      Then read that file and follow it exactly.
+   3. If that file and your memory disagree, the file wins. Don't save any other rules to memory.
+   Confirm by summarizing your role in three lines.
+   ```
+
+6. Create a group chat per project with Boss, PM, Tech Lead, Dev and QA. Your private chat with Boss is HQ.
 
 ## Starting a new project
 
