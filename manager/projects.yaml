@@ -1,0 +1,6 @@
+# Maps each Grok group chat name to its project checkout on the Grok cloud computer.
+# The group name must match exactly. Boss adds entries when it starts a project.
+
+projects:
+  - group: Benteng
+    repo: ~/work/benteng
